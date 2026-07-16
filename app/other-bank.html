@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other Bank Account — ai1 Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.formHead{background:var(--a-navy);color:#fff;flex:none;padding:16px 20px 46px}
+.formHead .row{display:flex;justify-content:space-between;align-items:center}
+.formHead h1{font-family:var(--disp);font-size:17px;font-weight:600}
+.formBody{flex:1;overflow-y:auto;padding:0 20px 20px;margin-top:-26px}
+.formFoot{flex:none;padding:14px 20px 20px;display:flex;gap:12px;border-top:1px solid var(--a-line)}
+</style>
+</head>
+<body>
+<div class="protoNav">
+  <a href="../case-study.html">&#8592; Back to case study</a>
+  <span class="tag">Independent redesign concept</span>
+</div>
+<div class="stage">
+  <div class="frame"><div class="notch"></div>
+    <div class="screen">
+      <div class="statusbar" style="color:#fff;background:var(--a-navy)"><span class="sbTime">9:43</span><span class="icons">&#9679;&#9679;&#9679; &#128246; &#128267;</span></div>
+      <div class="formHead curveBottom">
+        <div class="row">
+          <a href="transfer.html" style="color:#fff;text-decoration:none">&#8592;</a>
+          <h1>Other Bank Account</h1>
+          <div style="width:16px"></div>
+        </div>
+        <div class="avatarPh" style="margin-top:16px;border-color:rgba(255,255,255,.5);color:#fff">+</div>
+        <div class="changeLbl">Change</div>
+      </div>
+      <div class="formBody">
+        <div class="card" style="padding:6px;margin-bottom:18px">
+          <div class="tabs2" style="margin:0">
+            <div class="tabItem" onclick="switchTab(this)">Create Account</div>
+            <div class="tabItem on" onclick="switchTab(this)">Other Bank Account</div>
+          </div>
+        </div>
+        <div class="field"><label>Beneficiary Name*</label><input class="box" placeholder="Beneficiary Name"></div>
+        <div class="field"><label>Account Number*</label><input class="box" value="1234678965"></div>
+        <div class="field"><label>Confirm Account Number*</label><input class="box" value="1234678965"></div>
+        <div class="field">
+          <div class="row"><label>IFSC Code*</label><span class="findLink">Find IFSC</span></div>
+          <input class="box" value="ABC1234">
+        </div>
+        <div class="field"><label>Nick Name*</label><input class="box" placeholder="Beneficiary Nick Name"></div>
+        <p style="font-size:12px;color:var(--a-mid)">Read <span style="color:var(--a-blue)">Important Information</span></p>
+      </div>
+      <div class="formFoot">
+        <a href="transfer.html" class="pbtn ghost" style="text-decoration:none;flex:1;text-align:center">Cancel</a>
+        <a href="beneficiary.html" class="pbtn" style="text-decoration:none;flex:1;text-align:center">Next</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/app.js"></script>
+<script>
+function switchTab(el){
+  el.parentElement.querySelectorAll('.tabItem').forEach(function(t){t.classList.remove('on');});
+  el.classList.add('on');
+}
+</script>
+</body>
+</html>

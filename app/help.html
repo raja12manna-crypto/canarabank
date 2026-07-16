@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help — ai1 Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>.hFoot{flex:none;padding:14px 20px 20px}</style>
+</head>
+<body>
+<div class="protoNav">
+  <a href="../case-study.html">&#8592; Back to case study</a>
+  <span class="tag">Independent redesign concept</span>
+</div>
+<div class="stage">
+  <div class="frame"><div class="notch"></div>
+    <div class="screen">
+      <div class="statusbar" style="color:#242424;background:var(--a-gold)"><span class="sbTime">9:46</span><span class="icons">&#9679;&#9679;&#9679; &#128246; &#128267;</span></div>
+      <div class="topbar" style="background:var(--a-gold)">
+        <div class="row"><a href="success.html" class="iconbtn" style="background:rgba(36,36,36,.1);color:#242424">&#8592;</a><h1 style="color:#242424">Help</h1><div style="width:34px"></div></div>
+      </div>
+      <div class="content">
+        <div class="slabel" style="margin-top:0">Frequently asked questions</div>
+        <div class="faq"><div class="faqHead">How to open an account through ai1 App?<span class="chev">&#9662;</span></div><div class="faqBody"><p>Go to Banking &#8594; Open Account, complete video KYC, and your account is ready in minutes.</p></div></div>
+        <div class="faq"><div class="faqHead">How to transfer money without adding a beneficiary?<span class="chev">&#9662;</span></div><div class="faqBody"><p>Use Scan &amp; Pay or Pay to Contact for instant transfers without saving a payee.</p></div></div>
+        <div class="faq"><div class="faqHead">How to apply for a home loan through ai1 App?<span class="chev">&#9662;</span></div><div class="faqBody"><p>Navigate to Banking &#8594; Loan &#8594; Home Loan and follow the guided application.</p></div></div>
+        <div class="faq"><div class="faqHead">How to open my fixed deposit account?<span class="chev">&#9662;</span></div><div class="faqBody"><p>Go to Banking &#8594; Investment &#8594; Fixed Deposit and choose your tenure.</p></div></div>
+        <div class="faq"><div class="faqHead">How to block debit card instantly?<span class="chev">&#9662;</span></div><div class="faqBody"><p>Open Cards &#8594; Block Debit Card &#8594; confirm. Instant, no call needed.</p></div></div>
+        <div class="helpIcons">
+          <div class="helpIcon"><div class="ic">&#128172;</div>Canara Assistant</div>
+          <div class="helpIcon"><div class="ic">&#9993;&#65039;</div>Mail us</div>
+          <div class="helpIcon"><div class="ic">&#128222;</div>Contact us</div>
+        </div>
+      </div>
+      <div class="hFoot">
+        <a class="pbtn" href="home.html" style="text-decoration:none;display:block;text-align:center">Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/app.js"></script>
+<script>
+document.querySelectorAll('.faqHead').forEach(function(h){
+  h.addEventListener('click', function(){ h.parentElement.classList.toggle('open'); });
+});
+</script>
+</body>
+</html>

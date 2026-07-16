@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enter Amount — ai1 Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.amtFoot{flex:none;padding:14px 20px 20px;display:flex;gap:12px;border-top:1px solid var(--a-line)}
+</style>
+</head>
+<body>
+<div class="protoNav">
+  <a href="../case-study.html">&#8592; Back to case study</a>
+  <span class="tag">Independent redesign concept</span>
+</div>
+<div class="stage">
+  <div class="frame"><div class="notch"></div>
+    <div class="screen">
+      <div class="statusbar" style="color:#242424;background:var(--a-gold)"><span class="sbTime">9:44</span><span class="icons">&#9679;&#9679;&#9679; &#128246; &#128267;</span></div>
+      <div class="topbar" style="background:var(--a-gold)">
+        <div class="row">
+          <a href="beneficiary.html" class="iconbtn" style="background:rgba(36,36,36,.1);color:#242424">&#8592;</a>
+          <h1 style="color:#242424">Enter Amount</h1>
+          <div style="width:34px"></div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="card" style="background:linear-gradient(135deg,var(--a-navy),var(--a-blue));color:#fff;text-align:center;padding:22px">
+          <div style="font-size:12.5px">Name - <b>Avinash Yadav</b></div>
+          <div style="font-family:var(--mono);font-size:11px;margin-top:8px;opacity:.85">A/c No. - XXXXXXXXXXXX8954 &#128065;</div>
+          <div style="font-size:12.5px;margin-top:8px">Bank Name - <b>HDFC Bank</b></div>
+          <div style="font-size:12.5px;margin-top:4px">IFSC Code - <b>HDFC0004126</b></div>
+        </div>
+
+        <div class="amtEntry">
+          <div class="lbl" style="font-family:var(--mono);font-size:10px;color:var(--a-mid);letter-spacing:.1em">AMOUNT</div>
+          <div><span class="cur">&#8377;</span><input type="text" id="amtInput" value="" placeholder="0" inputmode="numeric"></div>
+          <button class="qchip" id="remarkBtn" style="margin-top:8px;border:none;background:var(--a-bg);cursor:pointer">Add Remark</button>
+          <p style="font-size:11px;color:var(--a-mid);margin-top:14px">You can immediately transfer upto &#8377;25,000</p>
+        </div>
+
+        <div class="field">
+          <label>Mode of Transfer*</label>
+          <div class="selectBox" onclick="AP.toast('IMPS selected')" style="cursor:pointer">IMPS 24*7 (Immediate)<span class="arrow">&#9662;</span></div>
+        </div>
+        <div class="field">
+          <label>Select Account*</label>
+          <div class="selectBox" onclick="AP.toast('Account selected')" style="cursor:pointer">A/c - 5487698525412365<span class="arrow">&#9662;</span></div>
+        </div>
+      </div>
+      <div class="amtFoot">
+        <a href="beneficiary.html" class="pbtn ghost" style="text-decoration:none;flex:1;text-align:center">Cancel</a>
+        <button class="pbtn" id="nextBtn" style="flex:1" disabled>Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/app.js"></script>
+<script>
+var input = document.getElementById('amtInput'), nextBtn = document.getElementById('nextBtn');
+input.addEventListener('input', function(){
+  this.value = this.value.replace(/[^0-9]/g,'');
+  nextBtn.disabled = !this.value || parseInt(this.value,10) <= 0;
+});
+document.getElementById('remarkBtn').addEventListener('click', function(){ AP.toast('Remark added'); });
+nextBtn.addEventListener('click', function(){
+  if(this.disabled) return;
+  sessionStorage.setItem('ai1_amount', input.value);
+  window.location.href = 'confirm.html';
+});
+// prefill a realistic amount so the flow reads naturally on first visit
+input.value = '18000';
+nextBtn.disabled = false;</script>
+</body>
+</html>

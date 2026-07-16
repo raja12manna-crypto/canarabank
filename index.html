@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ai1 Redesign — An Independent UX Case Study</title>
+<meta name="description" content="An independent redesign concept for Canara Bank's ai1 super app — research, design system, and a working interactive prototype.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.disclaimer-bar span{color:#fff}
+/* hero */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 75% 20%,rgba(240,180,40,.10),transparent 60%),radial-gradient(ellipse 60% 50% at 15% 80%,rgba(43,57,144,.35),transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;position:relative;z-index:2;padding-top:60px;padding-bottom:60px}
+.hero h1{font-family:var(--disp);font-size:clamp(40px,5.4vw,74px);font-weight:700;letter-spacing:-.03em;line-height:1.03}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .sub{margin-top:24px;font-size:17px;color:var(--t-mid);max-width:480px;line-height:1.7}
+.hero .ctas{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.hero .cover{border-radius:20px;overflow:hidden;box-shadow:0 60px 120px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+.hero .cover img{width:100%;display:block}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero .cover{order:-1}}
+
+/* problem strip */
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.pain{padding:26px;border-radius:16px;background:var(--paper-2);border:1px solid var(--line-l)}
+.pain .n{font-family:var(--mono);font-size:11px;color:var(--blue);letter-spacing:.14em}
+.pain p{font-size:14px;color:var(--d-mid);margin-top:10px;line-height:1.6}
+.pain b{color:var(--d-hi)}
+
+/* feature cards */
+.feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:56px}
+.feat{padding:30px;border-radius:18px;border:1px solid var(--line);background:var(--navy-900)}
+.feat .ic{width:44px;height:44px;border-radius:12px;background:var(--gold-dim);display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:16px}
+.feat h3{font-family:var(--disp);font-size:19px;font-weight:600;margin-bottom:8px}
+.feat p{font-size:14px;color:var(--t-mid);line-height:1.65}
+
+/* design system preview */
+.ds-band{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px;align-items:center}
+.sw-row{display:flex;gap:12px;flex-wrap:wrap}
+.sw{width:74px;text-align:center}
+.sw .c{width:74px;height:74px;border-radius:14px;margin-bottom:8px;border:1px solid rgba(255,255,255,.08)}
+.sw span{font-family:var(--mono);font-size:9.5px;color:var(--t-low)}
+.type-sample{display:flex;flex-direction:column;gap:10px}
+.type-sample b{font-family:'Lato',sans-serif}
+
+/* screens showcase */
+.mini-phone{width:100%;aspect-ratio:9/17.5;border-radius:20px;background:linear-gradient(160deg,#273298,#3745b8);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.mini-phone .bar{height:14%;background:rgba(0,0,0,.15)}
+.mini-phone .body{padding:8%;display:flex;flex-direction:column;gap:8%}
+.mini-phone .card{background:rgba(255,255,255,.12);border-radius:10%;height:26%}
+.mini-phone .row3{display:flex;gap:6%}
+.mini-phone .dot{flex:1;aspect-ratio:1;background:rgba(255,255,255,.16);border-radius:22%}
+.mini-phone .line{background:rgba(255,255,255,.14);height:10%;border-radius:10px}
+.screens-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.screen-shot{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#fff;transition:transform .3s var(--ease),border-color .3s}
+.screen-shot img{width:100%;display:block}
+.screens-grid a:hover .screen-shot{transform:translateY(-6px);border-color:rgba(240,180,40,.5)}
+@media(max-width:760px){.screens-grid{grid-template-columns:repeat(2,1fr)}.pain-grid,.feat-grid,.ds-band{grid-template-columns:1fr}}
+
+/* stats band */
+.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--navy-900)}
+.band .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:56px 32px}
+.band .m{text-align:center}
+.band .m b{font-family:var(--disp);font-size:clamp(30px,3.6vw,44px);font-weight:700;color:var(--gold);letter-spacing:-.02em;display:block}
+.band .m span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--t-mid);line-height:1.8;display:block;margin-top:8px}
+@media(max-width:760px){.band .wrap{grid-template-columns:1fr}}
+
+.ctaSec{text-align:center;padding:140px 0}
+.ctaSec h2{font-family:var(--disp);font-size:clamp(30px,4.6vw,54px);font-weight:700;letter-spacing:-.03em}
+.ctaSec h2 em{font-style:normal;color:var(--gold)}
+.ctaSec p{margin:18px auto 0;color:var(--t-mid);max-width:480px}
+</style>
+</head>
+<body>
+<div class="disclaimer-bar">This is an <b>independent redesign concept &amp; UX case study</b> — not an official Canara Bank or ai1 product. All trademarks belong to their respective owners.</div>
+<nav class="top">
+  <a class="brand" href="index.html"><span class="mark">a1</span><span>ai1 Redesign<small>Independent case study</small></span></a>
+  <div class="nav-links">
+    <a href="case-study.html">Case Study</a>
+    <a href="app/splash.html">Prototype</a>
+    <a class="btn sm solid" href="app/splash.html">Launch prototype</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow rv">Fintech &#183; Super App &#183; Redesign Concept</div>
+      <h1 class="rv d1">Banking that<br>feels <em>effortless.</em></h1>
+      <p class="sub rv d2">A ground-up UX redesign concept for Canara Bank's ai1 super app — rebuilt from a real UI audit, a new design system, and 28+ screens, into a calmer, clearer banking experience.</p>
+      <div class="ctas rv d3">
+        <a class="btn solid" href="app/splash.html">Launch the prototype</a>
+        <a class="btn" href="case-study.html">Read the full case study</a>
+      </div>
+    </div>
+    <div class="cover rv d2"><img src="assets/img/cover.png" alt="ai1 by Canara Bank — redesign concept cover, independent UX case study"></div>
+  </div>
+</section>
+
+<section class="section light">
+  <div class="wrap">
+    <div class="eyebrow rv">The problem</div>
+    <h2 class="sec-title rv d1">The old app was doing too much,<br>too loudly.</h2>
+    <p class="sec-lede rv d2">A full UI audit of the existing app surfaced the same story again and again: too many options fighting for attention, and not enough hierarchy to guide the eye.</p>
+    <div class="pain-grid">
+      <div class="pain rv"><div class="n">FINDING 01</div><p><b>Cognitive overload on login.</b> Too many buttons and options on the entry screen — every one competing with the next, most just re-routing to marketing pages.</p></div>
+      <div class="pain rv d1"><div class="n">FINDING 02</div><p><b>No visual hierarchy.</b> Text, icons, and actions carried equal visual weight, forcing users to read everything just to find one thing.</p></div>
+      <div class="pain rv d2"><div class="n">FINDING 03</div><p><b>Accessibility gaps.</b> The primary color pairing measured a contrast ratio of just 1.37 — well under the 4.5:1 minimum for readable text.</p></div>
+      <div class="pain rv"><div class="n">FINDING 04</div><p><b>Privacy exposure.</b> Personal and account information sat directly on the home screen, visible to anyone glancing at the device.</p></div>
+      <div class="pain rv d1"><div class="n">FINDING 05</div><p><b>Undersized tap targets.</b> Buttons were consistently too small for comfortable one-handed, thumb-reach use.</p></div>
+      <div class="pain rv d2"><div class="n">FINDING 06</div><p><b>Icon noise.</b> The home dashboard packed in far more icons than a first-time user could parse, many visually near-identical.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow rv">The redesign</div>
+    <h2 class="sec-title rv d1">Four decisions that<br>changed the experience.</h2>
+    <div class="feat-grid">
+      <div class="feat rv"><div class="ic">&#128274;</div><h3>Calmer, safer login</h3><p>Login was reduced to one clear action — MPIN or biometric — removing the marketing clutter that used to compete for attention on the entry screen.</p></div>
+      <div class="feat rv d1"><div class="ic">&#127919;</div><h3>Real visual hierarchy</h3><p>A new type and spacing scale gives every screen a clear focal point — balance first, actions second, everything else a tap away.</p></div>
+      <div class="feat rv d2"><div class="ic">&#9878;&#65039;</div><h3>Accessible by default</h3><p>A new primary palette (navy <span class="mono">#273298</span> &amp; gold <span class="mono">#FFB600</span>) was chosen specifically to raise contrast for low-vision and color-blind users.</p></div>
+      <div class="feat rv d3"><div class="ic">&#128433;&#65039;</div><h3>Thumb-friendly by design</h3><p>Every primary action was resized and repositioned inside comfortable one-handed reach, with a consistent rounded-corner system throughout.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section light">
+  <div class="wrap">
+    <div class="eyebrow rv">Design system</div>
+    <h2 class="sec-title rv d1">Built on tokens,<br>not one-off decisions.</h2>
+    <div class="ds-band">
+      <div class="rv">
+        <p style="font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--blue);margin-bottom:14px">PRIMARY + SECONDARY PALETTE</p>
+        <div class="sw-row">
+          <div class="sw"><div class="c" style="background:#273298"></div><span>273298</span></div>
+          <div class="sw"><div class="c" style="background:#FFB600"></div><span>FFB600</span></div>
+          <div class="sw"><div class="c" style="background:#098D45"></div><span>098D45</span></div>
+          <div class="sw"><div class="c" style="background:#49B2DC"></div><span>49B2DC</span></div>
+          <div class="sw"><div class="c" style="background:#B3253F"></div><span>B3253F</span></div>
+          <div class="sw"><div class="c" style="background:#7C7C7C"></div><span>7C7C7C</span></div>
+        </div>
+      </div>
+      <div class="type-sample rv d1">
+        <p style="font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--blue);margin-bottom:6px">TYPEFACE — LATO</p>
+        <b style="font-size:34px;font-weight:900;color:var(--d-hi)">Black / Extra Bold</b>
+        <b style="font-size:22px;font-weight:700;color:var(--d-hi)">Bold / Semi Bold</b>
+        <b style="font-size:17px;font-weight:400;color:var(--d-mid)">Regular / Thin — body copy and labels across all 28+ screens</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow rv">The screens</div>
+    <h2 class="sec-title rv d1">One flow, start to finish.</h2>
+    <p class="sec-lede rv d2">Walk the actual redesigned flow — login, dashboard, transfer, and confirmation — in the interactive prototype.</p>
+    <div class="screens-grid">
+      <a href="app/splash.html" class="rv"><div class="screen-shot"><img src="assets/img/screens/login.png" alt="Redesigned login screen" loading="lazy"></div></a>
+      <a href="app/home.html" class="rv d1"><div class="screen-shot"><img src="assets/img/screens/home.png" alt="Redesigned home dashboard" loading="lazy"></div></a>
+      <a href="app/transfer.html" class="rv d2"><div class="screen-shot"><img src="assets/img/screens/transfer.png" alt="Bank transfer hub screen" loading="lazy"></div></a>
+      <a href="app/amount.html" class="rv d3"><div class="screen-shot"><img src="assets/img/screens/amount.png" alt="Enter amount screen" loading="lazy"></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="m rv"><b>28+</b><span>screens redesigned<br>end to end</span></div>
+    <div class="m rv d1"><b>1.37 &#8594; 4.5+</b><span>contrast ratio<br>raised for accessibility</span></div>
+    <div class="m rv d2"><b>5</b><span>phase design process —<br>research to testing</span></div>
+  </div>
+</section>
+
+<section class="ctaSec">
+  <div class="wrap">
+    <h2 class="rv">Explore the process,<br>then <em>try it yourself.</em></h2>
+    <p class="rv d1">The full research, audit findings, and design decisions live in the case study.</p>
+    <div class="ctas rv d2" style="justify-content:center;display:flex;gap:14px;flex-wrap:wrap;margin-top:30px">
+      <a class="btn solid" href="app/splash.html">Launch the prototype</a>
+      <a class="btn" href="case-study.html">Read the case study</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>ai1 Redesign — independent case study &amp; concept, not affiliated with Canara Bank</span>
+  <span><a href="case-study.html">Case study</a> &#183; <a href="app/splash.html">Prototype</a></span>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

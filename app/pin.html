@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transaction PIN — ai1 Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.pinTop{background:var(--a-navy);color:#fff;flex:none;padding:16px 20px 60px;text-align:center}
+.pinTop .barrow{display:flex;align-items:center;margin-bottom:24px}
+.pinTop h1{font-family:var(--disp);font-size:16px;font-weight:600;flex:1}
+.pinTop .big{font-family:var(--disp);font-size:30px;font-weight:800;margin-top:20px}
+.pinTop .amt2{font-family:var(--disp);font-size:30px;font-weight:800}
+.pinTop .words{font-size:11px;opacity:.8;margin-top:4px}
+.pinTop .enter{font-size:13px;margin-top:34px;opacity:.95}
+.pin6{display:flex;justify-content:center;gap:10px;margin:20px 0 14px}
+.pin6 .d{width:38px;height:44px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--a-navy)}
+.forgot2{font-size:12px;opacity:.85;text-decoration:underline}
+.padWrap{flex:1;background:#fff;padding:20px}
+</style>
+</head>
+<body>
+<div class="protoNav">
+  <a href="../case-study.html">&#8592; Back to case study</a>
+  <span class="tag">Independent redesign concept</span>
+</div>
+<div class="stage">
+  <div class="frame"><div class="notch"></div>
+    <div class="screen">
+      <div class="statusbar" style="color:#fff;background:var(--a-navy)"><span class="sbTime">9:45</span><span class="icons">&#9679;&#9679;&#9679; &#128246; &#128267;</span></div>
+      <div class="pinTop curveBottom">
+        <div class="barrow"><a href="confirm.html" style="color:#fff;text-decoration:none">&#8592;</a><h1>Transaction PIN</h1><div style="width:16px"></div></div>
+        <div>Transfer amount</div>
+        <div class="amt2">&#8377; 18,000.00</div>
+        <div class="words">Rupees Eighteen Thousand Only</div>
+        <div class="enter">Enter 6 Digit Transaction PIN</div>
+        <div class="pin6" id="pin6">
+          <div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div>
+        </div>
+        <div class="forgot2">Forgot PIN?</div>
+      </div>
+      <div class="padWrap">
+        <div class="keypad">
+          <div class="key" data-k="1">1</div><div class="key" data-k="2">2</div><div class="key" data-k="3">3</div>
+          <div class="key" data-k="4">4</div><div class="key" data-k="5">5</div><div class="key" data-k="6">6</div>
+          <div class="key" data-k="7">7</div><div class="key" data-k="8">8</div><div class="key" data-k="9">9</div>
+          <div class="key ghost">&#8226;</div><div class="key" data-k="0">0</div><div class="key" data-k="del">&#9003;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/app.js"></script>
+<script>
+(function(){
+  var dots = document.querySelectorAll('#pin6 .d'), pin='';
+  function render(){ dots.forEach(function(d,i){ d.textContent = i < pin.length ? '\u2022' : ''; }); }
+  document.querySelectorAll('.key[data-k]').forEach(function(k){
+    k.addEventListener('click', function(){
+      var v=k.dataset.k;
+      k.classList.add('tap'); setTimeout(function(){k.classList.remove('tap');},150);
+      if(v==='del'){ pin=pin.slice(0,-1); render(); return; }
+      if(pin.length>=6) return;
+      pin+=v; render();
+      if(pin.length===6){ AP.toast('Authorizing transfer\u2026'); setTimeout(function(){ window.location.href='success.html'; }, 800); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login — ai1 Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.loginTop{background:var(--a-navy);color:#fff;flex:none;padding:16px 20px 40px}
+.loginTop .row{display:flex;justify-content:space-between;align-items:center}
+.loginTop .iconbtn{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center}
+.loginTop .card{background:#fff;border-radius:20px;width:150px;height:150px;margin:26px auto 0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.loginTop .card .a1{font-family:var(--disp);font-weight:900;font-size:34px;color:var(--a-navy)}
+.loginTop .card .a1 span{color:var(--a-gold)}
+.loginTop .welcome{text-align:center;margin-top:20px;font-size:15px}
+.loginTop .welcome b{display:block;font-size:18px;margin-top:2px}
+.loginMid{background:var(--a-navy);color:#fff;flex:none;padding-bottom:28px}
+.loginMid .lbl{text-align:center;font-size:13.5px;margin-bottom:16px}
+.loginMid .pinRow{margin:0 0 18px}
+.loginMid .pinDot{border-color:rgba(255,255,255,.4)}
+.loginMid .pinDot.filled{background:#fff;border-color:#fff}
+.forgot{text-align:center;font-size:11.5px;color:rgba(255,255,255,.8);margin-bottom:10px;text-decoration:underline}
+.bioIcon{display:flex;justify-content:center;padding:14px 0 34px;background:var(--a-navy)}
+.loginBottom{flex:1;background:#fff;margin-top:-24px;border-radius:24px 24px 0 0;padding:24px 20px}
+</style>
+</head>
+<body>
+<div class="protoNav">
+  <a href="../case-study.html">&#8592; Back to case study</a>
+  <span class="tag">Independent redesign concept</span>
+</div>
+<div class="stage">
+  <div class="frame"><div class="notch"></div>
+    <div class="screen">
+      <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column">
+      <div class="loginTop">
+        <div class="statusbar" style="padding:0 0 10px"><span class="sbTime">9:41</span><span class="icons">&#9679;&#9679;&#9679; &#128246; &#128267;</span></div>
+        <div class="row">
+          <a href="menu.html" class="iconbtn">&#9776;</a>
+          <div class="iconbtn" id="pwrBtn">&#10132;</div>
+        </div>
+        <div class="card"><div class="a1">a<span>i1</span></div></div>
+        <div class="welcome">Welcome<b>Ananya Verma</b></div>
+      </div>
+      <div class="loginMid curveBottom">
+        <div class="lbl">Enter Login MPIN</div>
+        <div class="pinRow" id="pinRow">
+          <div class="pinDot"></div><div class="pinDot"></div><div class="pinDot"></div><div class="pinDot"></div>
+        </div>
+        <div class="forgot">Forgot MPIN?</div>
+        <div class="keypad" style="max-width:260px;margin:6px auto 0">
+          <div class="key" data-k="1" style="color:#fff">1</div><div class="key" data-k="2" style="color:#fff">2</div><div class="key" data-k="3" style="color:#fff">3</div>
+          <div class="key" data-k="4" style="color:#fff">4</div><div class="key" data-k="5" style="color:#fff">5</div><div class="key" data-k="6" style="color:#fff">6</div>
+          <div class="key" data-k="7" style="color:#fff">7</div><div class="key" data-k="8" style="color:#fff">8</div><div class="key" data-k="9" style="color:#fff">9</div>
+          <div class="key ghost">&#8226;</div><div class="key" data-k="0" style="color:#fff">0</div><div class="key" data-k="del" style="color:#fff">&#9003;</div>
+        </div>
+      </div>
+      <div class="bioIcon">&#128272;</div>
+      <div class="loginBottom">
+        <div class="slabel" style="margin-top:0">Quick Pay</div>
+        <div class="qgrid">
+          <div class="qitem qpItem"><div class="qicon">&#128100;</div>Pay to<br>Contact</div>
+          <div class="qitem qpItem"><div class="qicon">&#9646;&#9646;</div>Scan &amp;<br>Pay</div>
+          <div class="qitem qpItem"><div class="qicon">&#127974;</div>Pay to<br>Bank A/C</div>
+          <div class="qitem qpItem"><div class="qicon">&#128241;</div>Mobile<br>Pay</div>
+        </div>
+        <div class="card" style="margin-top:20px;display:flex;align-items:center;gap:12px">
+          <span style="font-size:18px">&#128065;</span>
+          <div><b style="display:block;font-size:13px;color:var(--a-navy)">VIEW BALANCE</b><span style="font-size:11px;color:var(--a-mid)">View account balance and recent transaction</span></div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/app.js"></script>
+<script>
+AP.wirePinpad(4, function(){
+  AP.toast('Unlocked');
+  setTimeout(function(){ window.location.href = 'home.html'; }, 500);
+});
+document.querySelectorAll('.qpItem').forEach(function(el){
+  el.style.cursor='pointer';
+  el.addEventListener('click', function(){ AP.toast('Please log in first'); });
+});
+document.getElementById('pwrBtn').addEventListener('click', function(){ AP.toast('Session locked'); });
+</script>
+</body>
+</html>

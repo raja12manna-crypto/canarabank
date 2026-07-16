@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu — ai1 Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.menuHead{background:linear-gradient(135deg,var(--a-navy),var(--a-blue));color:#fff;flex:none;padding:16px 20px 26px}
+.menuHead .row{display:flex;justify-content:space-between;align-items:center}
+.profileRow{display:flex;align-items:center;gap:14px;margin-top:20px}
+.profileRow .av{width:52px;height:52px;border-radius:50%;background:var(--a-gold);color:var(--a-navy);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:800;font-size:19px}
+.profileRow b{font-size:16px;display:block}
+.profileRow span{font-size:12px;opacity:.8}
+.menuList{padding:8px 0}
+.mrow{display:flex;align-items:center;gap:16px;padding:15px 22px;font-size:14px;color:var(--a-ink);text-decoration:none;border-bottom:1px solid var(--a-line)}
+.mrow .mi{width:22px;text-align:center;font-size:17px}
+.mrow .go{margin-left:auto;color:var(--a-mid)}
+</style>
+</head>
+<body>
+<div class="protoNav">
+  <a href="../case-study.html">&#8592; Back to case study</a>
+  <span class="tag">Independent redesign concept</span>
+</div>
+<div class="stage">
+  <div class="frame"><div class="notch"></div>
+    <div class="screen">
+      <div class="statusbar" style="color:#fff;background:var(--a-navy)"><span class="sbTime">9:42</span><span class="icons">&#9679;&#9679;&#9679; &#128246; &#128267;</span></div>
+      <div class="menuHead">
+        <div class="row"><a href="home.html" style="color:#fff;text-decoration:none;font-size:20px">&#10005;</a><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em">MENU</span><div style="width:20px"></div></div>
+        <div class="profileRow"><div class="av">AV</div><div><b>Ananya Verma</b><span>ananya.verma@email.com</span></div></div>
+      </div>
+      <div class="content" style="padding:0">
+        <div class="menuList">
+          <a class="mrow" href="home.html"><span class="mi">&#8962;</span> Home <span class="go">&#8250;</span></a>
+          <a class="mrow" href="transfer.html"><span class="mi">&#127974;</span> Bank Transfer <span class="go">&#8250;</span></a>
+          <a class="mrow" href="soon.html?f=My%20Cards&i=%F0%9F%92%B3"><span class="mi">&#128179;</span> My Cards <span class="go">&#8250;</span></a>
+          <a class="mrow" href="soon.html?f=Passbook&i=%F0%9F%93%91"><span class="mi">&#128209;</span> Passbook <span class="go">&#8250;</span></a>
+          <a class="mrow" href="soon.html?f=Profile&i=%F0%9F%91%A4"><span class="mi">&#128100;</span> Profile &amp; KYC <span class="go">&#8250;</span></a>
+          <a class="mrow" href="soon.html?f=Settings&i=%E2%9A%99%EF%B8%8F"><span class="mi">&#9881;&#65039;</span> Settings <span class="go">&#8250;</span></a>
+          <a class="mrow" href="help.html"><span class="mi">&#10067;</span> Help &amp; Support <span class="go">&#8250;</span></a>
+          <a class="mrow" href="login.html"><span class="mi">&#9211;</span> Log out <span class="go">&#8250;</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

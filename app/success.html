@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transaction Successful — ai1 Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>.sFoot{flex:none;padding:14px 20px 20px}</style>
+</head>
+<body>
+<div class="protoNav">
+  <a href="../case-study.html">&#8592; Back to case study</a>
+  <span class="tag">Independent redesign concept</span>
+</div>
+<div class="stage">
+  <div class="frame"><div class="notch"></div>
+    <div class="screen">
+      <div class="statusbar" style="color:#242424;background:var(--a-gold)"><span class="sbTime">9:45</span><span class="icons">&#9679;&#9679;&#9679; &#128246; &#128267;</span></div>
+      <div class="topbar" style="background:var(--a-gold)">
+        <div class="row"><div style="width:34px"></div><h1 style="color:#242424">Transaction Successful</h1><div style="width:34px"></div></div>
+      </div>
+      <div class="content">
+        <div style="text-align:center;margin-top:6px">
+          <div class="checkCircle" style="width:64px;height:64px;margin-bottom:-32px;position:relative;z-index:2">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 9 18 20 6"></polyline></svg>
+          </div>
+        </div>
+        <div class="card" style="background:linear-gradient(135deg,var(--a-navy),var(--a-blue));color:#fff;padding:40px 22px 22px;text-align:center">
+          <div style="font-size:12px;opacity:.8">Amount</div>
+          <div style="font-family:var(--disp);font-size:30px;font-weight:800;margin-top:4px">&#8377; 18,000.00</div>
+          <div style="font-size:11px;opacity:.8">Rupees Eighteen Thousand Only</div>
+          <div style="font-size:12px;margin:16px 0 10px;opacity:.9">To</div>
+          <div style="background:#fff;color:var(--a-ink);border-radius:14px;padding:16px;text-align:left">
+            <div style="font-size:12.5px">Name - <b>Avinash Yadav</b></div>
+            <div style="font-family:var(--mono);font-size:10.5px;margin-top:6px">A/c No. - XXXXXXXXXXXX8954 &#128065;</div>
+            <div style="font-size:12.5px;margin-top:6px">Bank Name - <b>HDFC Bank</b></div>
+            <div style="font-size:12.5px;margin-top:2px">IFSC Code - <b>HDFC0004126</b></div>
+          </div>
+          <div style="font-size:12px;margin-top:14px;opacity:.9">From</div>
+          <div style="font-family:var(--mono);font-size:10.5px;margin-top:6px">A/c No. - XXXXXXXXXXXX8954 &#128065;</div>
+          <div style="font-family:var(--mono);font-size:10.5px;margin-top:8px">Transaction ID - <b>HDC67F67H8</b></div>
+        </div>
+        <button class="pbtn ghost" id="shareBtn" style="margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px"><span>&#128257;</span> Share</button>
+      </div>
+      <div class="sFoot">
+        <a class="pbtn" href="help.html" style="text-decoration:none;display:block;text-align:center">Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/app.js"></script>
+<script>document.getElementById('shareBtn').addEventListener('click',function(){AP.toast('Receipt shared');});</script>
+</body>
+</html>

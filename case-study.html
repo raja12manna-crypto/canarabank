@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case Study — Redesigning Canara ai1 (Independent Concept)</title>
+<meta name="description" content="An independent UX case study redesigning Canara Bank's ai1 super app — research, audit, personas, user flow, and a working prototype by Anubhaveshawar Manna.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/case.css">
+<style>
+/* ===== FIX: competitive table text visible on dark bg (#ffffff per feedback) ===== */
+.comp-table td:first-child{color:#ffffff!important}
+.comp-table td{color:#c7cdef}
+.comp-table th{color:#c7cdef}
+.comp-table td,.comp-table th{border-bottom:1px solid rgba(167,174,214,.14)}
+.table-note{color:#8b91b8}
+
+/* ===== Empathy map — faithful recreation of the original ===== */
+.empathy2{display:grid;grid-template-columns:1fr 230px 1fr;grid-template-rows:auto auto;gap:22px;margin-top:44px;align-items:stretch}
+.em2-quad{background:#fff;border-radius:16px;padding:24px}
+.em2-quad h5{font-family:var(--disp);font-size:16px;font-weight:700;color:#273298;margin-bottom:12px}
+.em2-quad ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.em2-quad li{font-size:13px;color:#3c4265;line-height:1.5;padding-left:14px;position:relative}
+.em2-quad li::before{content:'';position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:#273298}
+.em2-feel{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.em2-feel ul:first-child{border-right:1.5px solid #d7dcef;padding-right:14px}
+.em2-center{grid-column:2;grid-row:1/span 2;background:#fff;border-radius:22px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 24px 60px -24px rgba(0,0,0,.5)}
+.em2-center span{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:.02em;color:#273298;line-height:1.3}
+@media(max-width:820px){.empathy2{grid-template-columns:1fr}.em2-center{grid-column:1;grid-row:auto;order:-1;padding:30px}}
+
+/* ===== User flow — exact replica of the original Figma structure ===== */
+.uflow2{margin-top:44px;overflow-x:auto;padding-bottom:8px}
+.uf2-top{display:flex;align-items:flex-start;justify-content:center;min-width:860px}
+.uf2-col{display:flex;flex-direction:column;align-items:center;flex:none}
+.uf2-col.line{padding-top:44px}
+.uf2{font-size:12px;font-weight:600;line-height:1.3;text-align:center;display:flex;align-items:center;justify-content:center}
+.uf2.pill{background:#273298;color:#fff;border-radius:40px;padding:14px 22px;min-width:104px}
+.uf2-col>.uf2.pill:first-child,.uf2-col>.uf2.rect:first-child{margin-top:36px}
+.uf2.pill.sm{padding:10px 16px;min-width:96px;font-size:11px}
+.uf2.rect{background:#273298;color:#fff;border-radius:8px;padding:14px 26px;min-width:104px}
+.uf2.gold{background:#FFB600;color:#1b1b1b;border-radius:8px;padding:12px 16px;min-width:118px}
+.uf2.tag{background:#fff;border:1.5px dashed #9aa2c9;color:#3c4265;border-radius:30px;padding:6px 16px;font-size:11px;font-weight:600}
+.uf2-diamond{width:118px;height:118px;position:relative;flex:none;margin:0 6px}
+.uf2-diamond::before{content:'';position:absolute;inset:12px;transform:rotate(45deg);background:#fff;border:1.6px dashed #4657c9;border-radius:8px}
+.uf2-diamond span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:700;color:#273298;line-height:1.3;padding:20px}
+.uf2-hline{width:44px;height:1.6px;background:#9aa2c9;display:block;margin-top:14px}
+.uf2-hline.sm{width:26px;flex:none;margin:0}
+.uf2-vline{width:1.6px;height:26px;background:#9aa2c9;display:block}
+.uf2-vline.short{height:16px}
+.uf2-vline.tall{height:34px}
+.uf2-side{display:flex;align-items:center}
+.uf2-col.line .uf2-hline{margin-top:0}
+.uf2-col.line{padding-top:44px}
+.uf2-guide{margin-top:38px;background:#fff;border:1px solid #e3e6f0;border-radius:14px;padding:18px 24px;display:flex;align-items:center;gap:26px;flex-wrap:wrap;box-shadow:0 14px 40px -20px rgba(0,0,0,.15);width:max-content;max-width:100%}
+.uf2-guide b{font-family:var(--disp);font-size:13px;color:#1b1b1b}
+.uf2-guide span{display:flex;align-items:center;gap:9px;font-size:12px;color:#3c4265;font-weight:600}
+.uf2-guide i{display:block;flex:none}
+.g-pill{width:34px;height:18px;border-radius:20px;background:#273298}
+.g-diamond{width:16px;height:16px;transform:rotate(45deg);background:#fff;border:1.5px dashed #4657c9;border-radius:3px}
+.g-rect{width:30px;height:18px;border-radius:4px;background:#273298}
+.g-gold{width:30px;height:18px;border-radius:4px;background:#FFB600}
+@media(max-width:900px){
+  .uf2-top{min-width:0;flex-direction:column;align-items:center;gap:0}
+  .uf2-col>.uf2.pill:first-child,.uf2-col>.uf2.rect:first-child{margin-top:0}
+  .uf2-col.line{padding-top:6px}
+  .uf2-hline{margin-top:0}
+  .uf2-col.line{padding:6px 0;transform:rotate(90deg)}
+  .uf2-col.line .uf2-hline{width:26px}
+  .uf2-col{width:100%}
+  .uflow2{overflow-x:visible}
+}
+</style>
+</head>
+<body>
+<div class="disclaimer-bar">This is an <b>independent redesign concept &amp; UX case study</b> by Anubhaveshawar Manna — not an official Canara Bank or ai1 product. All trademarks belong to their respective owners.</div>
+<nav class="top">
+  <a class="brand" href="index.html"><span class="mark">a1</span><span>ai1 Redesign<small>Independent case study</small></span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="#research">Research</a>
+    <a href="#screens">Screens</a>
+    <a class="btn sm solid" href="app/splash.html">Launch prototype</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="cs-hero">
+  <div class="wrap">
+    <div class="eyebrow rv">UX Case Study &#183; Independent Concept</div>
+    <h1 class="cs-title rv d1">Redesigning <span class="gold">ai1</span><br>Canara Bank's Super App</h1>
+    <p class="cs-lede rv d2">A public-sector banking super app tried to do everything — and made the one task users needed most, a simple money transfer, unnecessarily hard. This is a ground-up redesign built on a real UI audit, user research, and a rethought flow.</p>
+    <div class="meta-row rv d3">
+      <div><b>Role</b>UX/UI Designer (solo)</div>
+      <div><b>Type</b>M.Des study &#183; NIFT Bengaluru</div>
+      <div><b>Domain</b>Fintech &#183; Banking</div>
+      <div><b>Scope</b>Audit &#8594; Research &#8594; 28+ screens</div>
+    </div>
+    <div class="cs-cover rv d3"><img src="assets/img/cover.png" alt="Canara ai1 redesign concept cover — independent case study by Anubhaveshawar Manna"></div>
+  </div>
+</header>
+
+<!-- OVERVIEW -->
+<section class="section light">
+  <div class="wrap">
+    <div class="two-col">
+      <div class="info-card rv"><div class="k">Project overview</div><p>Canara Bank, one of India's top public-sector banks, launched <b>ai1</b> — a super app unifying accounts, transfers, bill payments, cards, investments, insurance, and AI-assisted support into one platform.</p></div>
+      <div class="info-card rv d1"><div class="k">Objective</div><p>Create a dependable experience that lets users complete everyday banking — especially fund transfers — without confusion, closing the gap between the app's ambitious feature set and its real usability.</p></div>
+      <div class="info-card rv d2"><div class="k">Significance</div><p>Undertaken as an M.Des Experience Design study at NIFT Bengaluru: evaluate a real, publicly-used super app and propose a tangible, research-grounded redesign for its actual users.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCOPE -->
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow rv">Scope of work</div>
+    <h2 class="sec-title rv d1">Five phases, research-led.</h2>
+    <div class="scope">
+      <div class="scope-step rv"><span class="sn">01</span><b>Research</b><p>UI audit, visual research, contrast analysis, competitive analysis, current-app user flow</p></div>
+      <div class="scope-arrow rv">&#8594;</div>
+      <div class="scope-step rv d1"><span class="sn">02</span><b>Ideation</b><p>Gap identification, information architecture, new user flow</p></div>
+      <div class="scope-arrow rv d1">&#8594;</div>
+      <div class="scope-step rv d2"><span class="sn">03</span><b>Prototyping</b><p>Wireframes, low &amp; mid-fidelity</p></div>
+      <div class="scope-arrow rv d2">&#8594;</div>
+      <div class="scope-step rv d3"><span class="sn">04</span><b>Visualization</b><p>Design system, high-fidelity screens, working prototype</p></div>
+      <div class="scope-arrow rv d3">&#8594;</div>
+      <div class="scope-step rv d4"><span class="sn">05</span><b>Testing</b><p>Testing the new interface against original pain points</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- UI AUDIT -->
+<section class="section light" id="audit">
+  <div class="wrap">
+    <div class="eyebrow rv">UI Audit &#183; The problem</div>
+    <h2 class="sec-title rv d1">The app was built to list features,<br>not to finish tasks.</h2>
+    <p class="sec-lede rv d2">A hands-on audit of the live app's login and home screens surfaced the same pattern everywhere: everything shouting at once, nothing guiding the eye.</p>
+
+    <div class="audit-shot rv">
+      <div class="audit-phone">
+        <div class="ap-label">LOGIN SCREEN</div>
+        <div class="ap-anno t1"><span class="dot"></span>Uneven gapping on both sides of the main logo</div>
+        <div class="ap-anno t2"><span class="dot"></span>No hierarchy for text &amp; placement; unnecessary information load</div>
+        <div class="ap-anno t3"><span class="dot"></span>Too many buttons on login &mdash; raising cognitive load; each is just a divergent link to web pages</div>
+        <div class="ap-anno t4"><span class="dot"></span>Excess logo &amp; name repetition ("flashing") that isn't needed</div>
+      </div>
+      <div class="audit-phone">
+        <div class="ap-label">HOME SCREEN</div>
+        <div class="ap-anno t1"><span class="dot"></span>Too much personal information on the main screen &mdash; visible to anyone glancing over</div>
+        <div class="ap-anno t2"><span class="dot"></span>Buttons too small for a fingertip</div>
+        <div class="ap-anno t3"><span class="dot"></span>Background colors too flashy; inclusivity &amp; accessibility lost</div>
+        <div class="ap-anno t4"><span class="dot"></span>Way too many icons with identical visuals; footer lacks core categories; scanner animation adds load</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITIVE ANALYSIS -->
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow rv">Competitive analysis</div>
+    <h2 class="sec-title rv d1">Where ai1 stood against the field.</h2>
+    <p class="sec-lede rv d2">Benchmarked against four major Indian banking apps to find ai1's real gaps and its genuine strengths.</p>
+    <div class="table-scroll rv">
+      <table class="comp-table">
+        <thead><tr><th>Feature</th><th class="hl">Canara ai1</th><th>YONO SBI</th><th>PNB</th><th>Kotak</th><th>BOB World</th></tr></thead>
+        <tbody>
+          <tr><td>Bank Account Management</td><td class="hl"><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td></tr>
+          <tr><td>Advanced Security &amp; Fraud Alerts</td><td class="hl"><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td><td><i class="n"></i></td></tr>
+          <tr><td>QR Code Payments</td><td class="hl"><i class="y"></i></td><td><i class="n"></i></td><td><i class="y"></i></td><td><i class="n"></i></td><td><i class="n"></i></td></tr>
+          <tr><td>Mobile Check Deposits</td><td class="hl"><i class="y"></i></td><td><i class="y"></i></td><td><i class="n"></i></td><td><i class="n"></i></td><td><i class="n"></i></td></tr>
+          <tr><td>Peer-to-Peer Payments</td><td class="hl"><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td></tr>
+          <tr><td>Intelligent Chatbots</td><td class="hl"><i class="n"></i></td><td><i class="n"></i></td><td><i class="n"></i></td><td><i class="y"></i></td><td><i class="n"></i></td></tr>
+          <tr><td>ATM Locator</td><td class="hl"><i class="n"></i></td><td><i class="y"></i></td><td><i class="y"></i></td><td><i class="y"></i></td><td><i class="n"></i></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note rv">Green = present, red = missing. ai1 leads on payments breadth but trails on intelligent chatbots and ATM locator.</p>
+    <div class="fig-embed fig-zoom rv d1"><img src="assets/img/journey-map.png" alt="Full competitive analysis matrix comparing Canara ai1 against YONO SBI, PNB, Kotak Mahindra and BOB World" loading="lazy"></div>
+    <div class="fig-caption">Full competitive analysis matrix from the original study</div>
+  </div>
+</section>
+
+<!-- SURVEY -->
+<section class="section light" id="research">
+  <div class="wrap">
+    <div class="eyebrow rv">User research &#183; Survey</div>
+    <h2 class="sec-title rv d1">54 real users. One loud signal.</h2>
+    <p class="sec-lede rv d2">To validate secondary research, a survey went out to 54 users across age groups and backgrounds. The numbers confirmed the audit.</p>
+    <div class="stat-grid">
+      <div class="stat-card rv"><div class="donut" style="--p:48.1;--c:var(--blue)"></div><div class="stat-txt"><b>48.1%</b><span>said the home page feels <strong>congested</strong></span></div></div>
+      <div class="stat-card rv d1"><div class="donut" style="--p:51.9;--c:#B3253F"></div><div class="stat-txt"><b>51.9%</b><span>found it <strong>not easy to navigate</strong> at first use</span></div></div>
+      <div class="stat-card rv d2"><div class="donut" style="--p:67.3;--c:var(--gold)"></div><div class="stat-txt"><b>67.3%</b><span>rated the UI only <strong>"Okay" or worse</strong></span></div></div>
+      <div class="stat-card rv d3"><div class="donut" style="--p:40.4;--c:var(--green,#098D45)"></div><div class="stat-txt"><b>40.4%</b><span>named <strong>Bank Transfers</strong> the top area to improve</span></div></div>
+    </div>
+    <div class="demo-row rv">
+      <span class="chip">54 responses</span>
+      <span class="chip">69.2% aged 18&#8211;24</span>
+      <span class="chip">42.3% daily mobile-banking users</span>
+    </div>
+  </div>
+</section>
+
+<!-- INTERVIEWS + INSIGHT -->
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow rv">User interviews</div>
+    <h2 class="sec-title rv d1">Six people. Same frustration.</h2>
+    <p class="sec-lede rv d2">In-depth interviews with 6 users — students, family members, and office workers — probing the "why" behind the survey numbers.</p>
+    <div class="interview-grid">
+      <div class="iv-col rv">
+        <div class="iv-head"><span class="iv-ic">&#128101;</span><div><b>6 user interviews</b><span>With students, family &amp; office people</span></div></div>
+        <ol class="iv-questions">
+          <li>How would you rate the overall UI of the Canara Bank super app?</li>
+          <li>Is it easy to navigate through the different menus and options?</li>
+          <li>How intuitive is the app? Can you quickly figure out how to perform a task?</li>
+          <li>Are the buttons and controls easy to locate and use?</li>
+          <li>Are there features you find particularly difficult to access or use?</li>
+          <li>Is the app responsive to your inputs? Any lag or delay?</li>
+          <li>Any features you would like to see added to the app?</li>
+          <li>Any concerns about security and how it handles sensitive information?</li>
+          <li>Would you recommend this app to others? If not, which do you prefer?</li>
+        </ol>
+      </div>
+      <div class="iv-col insights rv d1">
+        <div class="iv-head"><span class="iv-ic gold">&#128226;</span><div><b>Insights</b><span>What we heard, again and again</span></div></div>
+        <ul class="iv-insights">
+          <li>Not happy with the current user experience.</li>
+          <li>Difficult to navigate — every icon looks similar.</li>
+          <li>Colors are too flashy to the eyes.</li>
+          <li>Very confusing sometimes.</li>
+          <li>Some buttons are not responsive &amp; hard to locate.</li>
+          <li>Security issue — biometric can be used by someone else somehow.</li>
+          <li>Too many options in one page; clutters mind space.</li>
+          <li>There's no categorization to ease the mind.</li>
+          <li>App is too slow sometimes — hard to focus during important transactions.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="big-insight rv">
+      <span class="k">Key insight from the interviews</span>
+      <p>"It was evident from the interviews that users were <span class="hl">not able to complete the basic task of fund transfer</span> because of the complicated user interface."</p>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAS -->
+<section class="section light">
+  <div class="wrap">
+    <div class="eyebrow rv">Personas</div>
+    <h2 class="sec-title rv d1">Two users, two needs.</h2>
+    <div class="persona-grid">
+      <div class="persona rv">
+        <div class="p-head"><div class="p-num">01</div><div><b>Archisman Kundu</b><span>29 &#183; Visual Designer &#183; Kolkata</span></div></div>
+        <div class="p-body">
+          <div class="p-col"><h5>Frustration</h5><p>Makes 50+ bank transfers daily via IMPS. Canara's transfer is easy but hard to <em>confirm</em> due to a vague process. Blocking a lost card was buried and painful.</p></div>
+          <div class="p-col"><h5>Goals &amp; needs</h5><p>Make bank transfer short &amp; simple; a clear post-transfer screen with share/screenshot/help; easy card-block; declutter the dense home screen.</p></div>
+        </div>
+      </div>
+      <div class="persona rv d1">
+        <div class="p-head"><div class="p-num">02</div><div><b>Vibhash Jha</b><span>22 &#183; Freelance Web Developer &#183; Delhi</span></div></div>
+        <div class="p-body">
+          <div class="p-col"><h5>Frustration</h5><p>Hard to navigate basic features. No easy MPIN/password recovery. Harsh colors and tiny fonts &amp; buttons strain the eyes and thumb.</p></div>
+          <div class="p-col"><h5>Goals &amp; needs</h5><p>Beginner-friendly basics; clear forgot-password/MPIN in-app; Face ID &amp; fingerprint like other apps; a visually calm, accessible interface.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="fig-embed fig-zoom rv d1"><img src="assets/img/info-architecture.png" alt="Full persona sheets for Archisman Kundu and Vibhash Jha with demography, stories, frustrations and goals" loading="lazy"></div>
+    <div class="fig-caption">Full persona sheets from the original study</div>
+  </div>
+</section>
+
+<!-- EMPATHY MAP -->
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow rv">Empathy map</div>
+    <h2 class="sec-title rv d1">Inside the user's head mid-transfer.</h2>
+    <div class="empathy2 rv">
+      <div class="em2-quad">
+        <h5>Think?</h5>
+        <ul>
+          <li>This is so confusing</li>
+          <li>This process is long and boring</li>
+          <li>The outcome here is not worth this much work</li>
+          <li>There should be a direct option for this</li>
+        </ul>
+      </div>
+      <div class="em2-quad">
+        <h5>Say?</h5>
+        <ul>
+          <li>What should I do now?</li>
+          <li>Why are they showing this (shop &amp; order) option in banking app?</li>
+          <li>How can I achieve this action?</li>
+          <li>What should be the next step?</li>
+          <li>Am I doing it right?</li>
+        </ul>
+      </div>
+      <div class="em2-center"><span>EMPATHY<br>MAPPING</span></div>
+      <div class="em2-quad">
+        <h5>Feel?</h5>
+        <div class="em2-feel">
+          <ul><li>Confused</li><li>Tiring</li><li>Tricky</li></ul>
+          <ul><li>Intimidating</li><li>Frustrating</li></ul>
+        </div>
+      </div>
+      <div class="em2-quad">
+        <h5>Does?</h5>
+        <ul>
+          <li>Trying to figure out the steps for payment.</li>
+          <li>Scanning the app for &lsquo;card block&rsquo; option.</li>
+          <li>Trying to get helpful response from customer care for help.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USER JOURNEY -->
+<section class="section light">
+  <div class="wrap">
+    <div class="eyebrow rv">User journey map</div>
+    <h2 class="sec-title rv d1">Where the transfer journey breaks.</h2>
+    <p class="sec-lede rv d2">Mapping the fund-transfer journey stage by stage exposed exactly where stress spiked and information dropped.</p>
+    <div class="journey-scroll rv">
+      <div class="journey">
+        <div class="j-col j-head"><div></div><div class="j-stage">Get the app</div><div class="j-stage">Registration</div><div class="j-stage">Find beneficiary</div><div class="j-stage">Enter details</div><div class="j-stage">Payment</div><div class="j-stage">Confirmation</div></div>
+        <div class="j-col"><div class="j-row-label">Goal</div><div class="j-cell">Download from store</div><div class="j-cell">Link app with account</div><div class="j-cell">Enter &amp; verify payee</div><div class="j-cell">Fill amount, remarks</div><div class="j-cell">Confirm &amp; enter M-PIN</div><div class="j-cell">Confirm details</div></div>
+        <div class="j-col"><div class="j-row-label">Experience</div><div class="j-cell">Two separate apps confuse</div><div class="j-cell">Hard to track MPIN/pwd/txn ID</div><div class="j-cell">Slow but findable</div><div class="j-cell">Easy &amp; satisfactory</div><div class="j-cell">One-step, easy</div><div class="j-cell">OK, but no share option</div></div>
+        <div class="j-col j-curve"><div class="j-row-label">Emotion curve</div>
+          <div class="j-spark"><svg viewBox="0 0 600 90" preserveAspectRatio="none"><polyline points="50,30 150,70 250,45 350,25 450,20 550,50" fill="none" stroke="var(--gold)" stroke-width="3"/><circle cx="50" cy="30" r="5" fill="var(--gold)"/><circle cx="150" cy="70" r="5" fill="#B3253F"/><circle cx="250" cy="45" r="5" fill="var(--gold)"/><circle cx="350" cy="25" r="5" fill="var(--blue)"/><circle cx="450" cy="20" r="5" fill="var(--blue)"/><circle cx="550" cy="50" r="5" fill="#B3253F"/></svg></div>
+        </div>
+        <div class="j-col"><div class="j-row-label">Preferred fix</div><div class="j-cell">Unique, memorable app name</div><div class="j-cell">Help users store PINs intuitively</div><div class="j-cell">Remove lag &amp; excess animation</div><div class="j-cell">Clear info &amp; color codes</div><div class="j-cell">Enough info, minimal steps</div><div class="j-cell">Add a share option on receipt</div></div>
+      </div>
+    </div>
+    <div class="fig-embed fig-zoom rv d1"><img src="assets/img/personas.png" alt="Full user journey map — goals, expectations, touchpoints, emotion curve and preferred experience across the transfer journey" loading="lazy"></div>
+    <div class="fig-caption">Full user journey map from the original study — emotion &amp; information curves per stage</div>
+  </div>
+</section>
+
+<!-- INFORMATION ARCHITECTURE -->
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow rv">Information architecture</div>
+    <h2 class="sec-title rv d1">Restructured around the mental model.</h2>
+    <p class="sec-lede rv d2">A new IA built from persona, survey, and interview data — grouping features the way users actually think, directly resolving the "no categorization" pain point.</p>
+    <div class="ia-grid rv">
+      <div class="ia-col"><div class="ia-head">Banking</div><span>Bank Transfer</span><span>Passbook</span><span>Loan</span><span>Investment</span><span>Insurance</span><span>Cheque</span><span>Cardless Withdraw</span><span>ATM Locator</span></div>
+      <div class="ia-col"><div class="ia-head">Services</div><span>Shop &amp; Order</span><span>Reward Points</span><span>Credit Card</span><span>Credit Score</span><span>EMI Calculator</span><span>Aadhaar Update</span><span>PM Schemes</span><span>Canara Offers</span></div>
+      <div class="ia-col"><div class="ia-head gold">Scan &amp; Pay</div><span class="g">UPI</span><span>Register</span><span>Scan QR</span><span>Pay to Contacts</span><span>Approve Request</span><span>Request Money</span><span class="g">Recharge &amp; Bill</span><span class="g">Travel &amp; Booking</span></div>
+      <div class="ia-col"><div class="ia-head">Cards</div><span>Manage Debit Card</span><span>Debit Card Request</span><span>Set Card PIN</span><span>Block Card</span><span>Virtual Card</span><span>Link / De-Link</span><span>Apply Credit Card</span></div>
+      <div class="ia-col"><div class="ia-head">Profile</div><span>Personal Details</span><span>KYC Details</span><span>Nominee Details</span><span>Manage Account</span><span>Settings</span><span>Logout</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- USER FLOW -->
+<section class="section light">
+  <div class="wrap">
+    <div class="eyebrow rv">User flow</div>
+    <h2 class="sec-title rv d1">From a tangled maze to a straight line.</h2>
+    <p class="sec-lede rv d2">The current app's transfer flow branched endlessly, leaving users unsure they were on the right path. The redesign makes the happy path obvious and linear.</p>
+    <div class="uflow2 rv">
+      <!-- top row: entry sequence with decisions and No-branches hanging below -->
+      <div class="uf2-top">
+        <div class="uf2-col"><div class="uf2 pill">Start</div></div>
+        <div class="uf2-col line"><span class="uf2-hline"></span></div>
+        <div class="uf2-col">
+          <div class="uf2-diamond"><span>Already have<br>an account?</span></div>
+          <span class="uf2-vline"></span>
+          <div class="uf2 tag">No</div>
+          <span class="uf2-vline short"></span>
+          <div class="uf2 gold">Open bank<br>account</div>
+        </div>
+        <div class="uf2-col line"><div class="uf2 tag">Yes</div></div>
+        <div class="uf2-col"><div class="uf2 rect">Login</div></div>
+        <div class="uf2-col line"><span class="uf2-hline"></span></div>
+        <div class="uf2-col">
+          <div class="uf2-diamond"><span>Login<br>Correct?</span></div>
+          <span class="uf2-vline"></span>
+          <div class="uf2 tag">No</div>
+          <span class="uf2-vline short"></span>
+          <div class="uf2 gold">Forgot MPIN</div>
+        </div>
+        <div class="uf2-col line"><div class="uf2 tag">Yes</div></div>
+        <div class="uf2-col">
+          <div class="uf2 rect">Home</div>
+          <span class="uf2-vline tall"></span>
+          <div class="uf2 pill">Bank Transfer</div>
+          <span class="uf2-vline"></span>
+          <div class="uf2-side"><div class="uf2 pill sm">Add new<br>Beneficiary</div><span class="uf2-hline sm"></span><div class="uf2 gold">Bank transfer<br>options</div></div>
+          <span class="uf2-vline"></span>
+          <div class="uf2-side"><div class="uf2 pill sm">Other bank<br>account</div><span class="uf2-hline sm"></span><div class="uf2 gold">Bank account<br>type</div></div>
+          <span class="uf2-vline"></span>
+          <div class="uf2 gold">Benificiary<br>detail</div>
+          <span class="uf2-vline"></span>
+          <div class="uf2 gold">Account<br>detail</div>
+          <span class="uf2-vline"></span>
+          <div class="uf2 gold">Pre<br>confirmation</div>
+          <span class="uf2-vline"></span>
+          <div class="uf2 gold">Transaction PIN</div>
+          <span class="uf2-vline"></span>
+          <div class="uf2 gold">Payment<br>receipt</div>
+        </div>
+      </div>
+      <!-- guide legend -->
+      <div class="uf2-guide">
+        <b>Guide</b>
+        <span><i class="g-pill"></i>Action</span>
+        <span><i class="g-diamond"></i>Decision</span>
+        <span><i class="g-rect"></i>Display</span>
+        <span><i class="g-gold"></i>Sub Display</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN SYSTEM -->
+<section class="section" id="system">
+  <div class="wrap">
+    <div class="eyebrow rv">Design decisions</div>
+    <h2 class="sec-title rv d1">Fixing the invisible problems first.</h2>
+
+    <div class="contrast-block rv">
+      <div class="cb-before"><span class="cb-lbl">Before</span><div class="cb-ratio">1.37<small>:1</small></div><p>Original primary pairing &mdash; failed WCAG, effectively unreadable for low-vision users.</p></div>
+      <div class="cb-arrow">&#8594;</div>
+      <div class="cb-after"><span class="cb-lbl">After</span><div class="cb-ratio">5.98<small>:1</small></div><p>New navy &amp; gold pairing &mdash; passes AA for any text, AAA for large text. Helps color-blind users too.</p></div>
+    </div>
+
+    <p class="ds-sub rv">PRIMARY &amp; SECONDARY PALETTE</p>
+    <div class="sw-grid rv">
+      <div class="sw2"><div class="c" style="background:#273298"></div><div class="l"><b>Navy</b>#273298</div></div>
+      <div class="sw2"><div class="c" style="background:#FFB600"></div><div class="l"><b>Gold</b>#FFB600</div></div>
+      <div class="sw2"><div class="c" style="background:#242424"></div><div class="l"><b>Ink</b>#242424</div></div>
+      <div class="sw2"><div class="c" style="background:#7C7C7C"></div><div class="l"><b>Gray</b>#7C7C7C</div></div>
+      <div class="sw2"><div class="c" style="background:#098D45"></div><div class="l"><b>Success</b>#098D45</div></div>
+      <div class="sw2"><div class="c" style="background:#49B2DC"></div><div class="l"><b>Info</b>#49B2DC</div></div>
+    </div>
+
+    <p class="ds-sub rv">TYPEFACE &mdash; LATO</p>
+    <div class="type-row rv"><span class="w">Regular 400</span><span class="samp" style="font-weight:400">Transfer &#8377;18,000 to Avinash Yadav</span></div>
+    <div class="type-row rv"><span class="w">Semi Bold 600</span><span class="samp" style="font-weight:600">Transfer &#8377;18,000 to Avinash Yadav</span></div>
+    <div class="type-row rv"><span class="w">Bold 700</span><span class="samp" style="font-weight:700">Transfer &#8377;18,000 to Avinash Yadav</span></div>
+    <div class="type-row rv"><span class="w">Black 900</span><span class="samp" style="font-weight:900">Transfer &#8377;18,000 to Avinash Yadav</span></div>
+  </div>
+</section>
+
+<!-- MID FIDELITY -->
+<section class="section light">
+  <div class="wrap">
+    <div class="eyebrow rv">Mid-fidelity</div>
+    <h2 class="sec-title rv d1">Structure before style.</h2>
+    <p class="sec-lede rv d2">Grayscale mid-fi wireframes locked the transfer flow's structure and hierarchy before any color or brand entered — so layout decisions stood on their own.</p>
+    <div class="fig-embed fig-zoom rv d1"><img src="assets/img/mid-fidelity.png" alt="Mid-fidelity grayscale wireframes of the full transfer flow — login, home, add beneficiary, enter amount, confirmation" loading="lazy"></div>
+    <div class="fig-caption">Mid-fidelity wireframes — structure and hierarchy tested before any visual design</div>
+  </div>
+</section>
+
+<!-- HIGH FIDELITY / PROTOTYPE -->
+<section class="section" id="screens">
+  <div class="wrap">
+    <div class="eyebrow rv">High-fidelity &#183; Working prototype</div>
+    <h2 class="sec-title rv d1">The redesign, made real.</h2>
+    <p class="sec-lede rv d2">The complete money-transfer journey, rebuilt as an interactive prototype you can click through &mdash; splash to receipt. Every step of the real flow, live.</p>
+    <div class="proto-cta rv">
+      <a class="btn solid" href="app/splash.html">&#9654;&nbsp; Launch the full prototype</a>
+      <span class="proto-note">12 screens &#183; tap any keypad digit to advance</span>
+    </div>
+    <div class="hifi-grid">
+      <a href="app/login.html" class="hifi rv"><div class="hf-shot"><img src="assets/img/screens/login.png" alt="Redesigned login screen with MPIN entry" loading="lazy"></div><span>Login</span></a>
+      <a href="app/home.html" class="hifi rv d1"><div class="hf-shot"><img src="assets/img/screens/home.png" alt="Redesigned home dashboard" loading="lazy"></div><span>Home</span></a>
+      <a href="app/beneficiary.html" class="hifi rv d2"><div class="hf-shot"><img src="assets/img/screens/beneficiary.png" alt="Add new beneficiary form" loading="lazy"></div><span>Add Beneficiary</span></a>
+      <a href="app/amount.html" class="hifi rv d3"><div class="hf-shot"><img src="assets/img/screens/amount.png" alt="Enter transfer amount screen" loading="lazy"></div><span>Enter Amount</span></a>
+      <a href="app/pin.html" class="hifi rv"><div class="hf-shot"><img src="assets/img/screens/pin.png" alt="Transaction PIN entry screen" loading="lazy"></div><span>Transaction PIN</span></a>
+      <a href="app/success.html" class="hifi rv d1"><div class="hf-shot"><img src="assets/img/screens/success.png" alt="Transaction successful confirmation screen" loading="lazy"></div><span>Success</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOME -->
+<section class="section light">
+  <div class="wrap">
+    <div class="eyebrow rv">Outcome &amp; reflection</div>
+    <h2 class="sec-title rv d1">Fewer things. Finished faster.</h2>
+    <div class="impact-grid">
+      <div class="istat rv"><b>1.37 &#8594; 5.98</b><span>Contrast ratio &#183; now WCAG AA/AAA</span></div>
+      <div class="istat rv d1"><b>28+</b><span>Screens redesigned end-to-end</span></div>
+      <div class="istat rv d2"><b>11 &#8594; 0</b><span>Audit findings resolved</span></div>
+    </div>
+    <div class="reflection rv">
+      <div class="k">Reflection</div>
+      <p>The hardest discipline was subtraction. Nearly every pain point &mdash; congested home, flashy colors, tiny buttons, endless branching flow &mdash; came from the app trying to say everything at once. The strongest decisions here were about what to <em>remove</em>: fewer buttons on login, categorized navigation, a single obvious path to send money. Good banking UX is calm.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CREDITS -->
+<section class="credits">
+  <div class="wrap">
+    <div class="eyebrow rv" style="justify-content:center">Thanks for reading</div>
+    <h2 class="sec-title rv d1" style="font-size:30px">Redesigning ai1</h2>
+    <p class="rv d2">An independent UX case study by <b>Anubhaveshawar Manna</b> &mdash; M.Des Experience Design, NIFT Bengaluru. Not affiliated with, endorsed by, or representing Canara Bank or the ai1 application.</p>
+    <div class="cta-row rv d3">
+      <a class="btn solid" href="app/splash.html">Launch the prototype</a>
+      <a class="btn" href="index.html">Back to overview</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>ai1 Redesign — independent case study by Anubhaveshawar Manna</span>
+  <span><a href="index.html">Home</a> &#183; <a href="app/splash.html">Prototype</a></span>
+</footer>
+
+<div id="lightbox"><span class="lb-close">&times;</span><img src="" alt="Enlarged research artifact"></div>
+
+<script src="assets/script.js"></script>
+<script>
+(function(){
+  var lb = document.getElementById('lightbox');
+  var lbImg = lb.querySelector('img');
+  document.querySelectorAll('.fig-zoom img').forEach(function(img){
+    img.style.cursor='zoom-in';
+    img.addEventListener('click', function(){
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.classList.add('open');
+      document.body.style.overflow='hidden';
+    });
+  });
+  function close(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
+</body>
+</html>

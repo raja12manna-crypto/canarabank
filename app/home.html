@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home — ai1 Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<style>
+.hHead{background:var(--a-gold);flex:none;padding:14px 20px 16px}
+.hHead .statusbar{color:#242424;padding:0 0 8px}
+.hHead .row{display:flex;justify-content:space-between;align-items:center}
+.hHead .a1{font-family:var(--disp);font-weight:900;font-size:22px;color:var(--a-navy)}
+.hHead .a1 span{color:#fff}
+.hHead .icons2{display:flex;gap:14px;font-size:16px}
+.hHead .icons2 a{color:var(--a-navy);text-decoration:none}
+.hSearch{margin-top:14px;background:#fff;border-radius:24px;padding:11px 16px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--a-mid);text-decoration:none}
+.multiCardWrap{position:relative;margin-top:4px}
+.peekCard{position:absolute;right:-10px;top:6px;bottom:-6px;width:36px;background:rgba(255,255,255,.35);border-radius:16px;z-index:0}
+.qitem{text-decoration:none}
+</style>
+</head>
+<body>
+<div class="protoNav">
+  <a href="../case-study.html">&#8592; Back to case study</a>
+  <span class="tag">Independent redesign concept</span>
+</div>
+<div class="stage">
+  <div class="frame"><div class="notch"></div>
+    <div class="screen">
+      <div class="hHead">
+        <div class="statusbar"><span class="sbTime">9:42</span><span class="icons">&#9679;&#9679;&#9679; &#128246; &#128267;</span></div>
+        <div class="row">
+          <a href="menu.html" style="font-size:18px;color:var(--a-navy);text-decoration:none">&#9776;</a>
+          <div class="a1">a<span>i1</span></div>
+          <div class="icons2">
+            <a href="soon.html?f=Notifications&i=%F0%9F%94%94">&#128276;</a>
+            <a href="soon.html?f=Profile&i=%F0%9F%91%A4">&#128100;</a>
+            <a href="login.html">&#9211;</a>
+          </div>
+        </div>
+        <a class="hSearch" href="soon.html?f=Search&i=%F0%9F%94%8D">Pay by name or mobile number <span>&#128269;</span></a>
+      </div>
+      <div class="content">
+        <div class="multiCardWrap">
+          <div class="peekCard"></div>
+          <a class="balCard" href="soon.html?f=Account%20Details&i=%F0%9F%8F%A6" style="position:relative;z-index:1;display:block;text-decoration:none;color:#fff">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <div style="font-family:var(--disp);font-weight:700;font-size:15px">Canara Bank</div>
+                <div class="lbl" style="margin-top:10px">Welcome Ananya</div>
+              </div>
+              <span style="font-size:15px">&#8594;</span>
+            </div>
+            <div style="font-family:var(--mono);font-size:11px;opacity:.75;margin-top:14px">Savings Account<br>1234 4565 5678 6579</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
+              <span class="amt" style="font-size:22px">&#8377; XXXXXXXX</span><span>&#128065;</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="slabel">My Canara</div>
+        <div class="qgrid">
+          <a class="qitem" href="transfer.html"><div class="qicon">&#127974;</div>Bank<br>Transfer</a>
+          <a class="qitem" href="soon.html?f=UPI%20Payment&i=%F0%9F%94%91"><div class="qicon">&#128273;</div>UPI<br>Payment</a>
+          <a class="qitem" href="soon.html?f=Passbook&i=%F0%9F%93%91"><div class="qicon">&#128209;</div>Passbook</a>
+          <a class="qitem" href="soon.html?f=Cash%20on%20Mobile&i=%F0%9F%93%B1"><div class="qicon">&#128241;</div>Cash on<br>Mobile</a>
+        </div>
+
+        <div class="slabel">Quick Links <a href="soon.html?f=Quick%20Links&i=%E2%9A%A1" style="text-decoration:none">View all</a></div>
+        <div class="qgrid">
+          <a class="qitem" href="soon.html?f=Credit%20Cards&i=%F0%9F%92%B3"><div class="qicon">&#128179;</div>Credit<br>Cards</a>
+          <a class="qitem" href="soon.html?f=Loan&i=%F0%9F%8F%A6"><div class="qicon">&#127974;</div>Loan</a>
+          <a class="qitem" href="soon.html?f=Mutual%20Funds&i=%F0%9F%93%88"><div class="qicon">&#128200;</div>Mutual<br>Funds</a>
+          <a class="qitem" href="soon.html?f=Investment&i=%F0%9F%92%B0"><div class="qicon">&#128176;</div>Investment</a>
+        </div>
+
+        <div class="slabel">Recent Transaction <a href="soon.html?f=Transactions&i=%F0%9F%93%8B" style="text-decoration:none">&#128269;</a></div>
+        <div class="card">
+          <a class="txn" href="soon.html?f=Transaction%20Detail&i=%F0%9F%93%8B" style="text-decoration:none;color:inherit"><div class="av">AP</div><div class="info"><b>Akhilesh Pan Bhandar</b><span>19 May 2023 at 10:23</span></div><div class="amt neg">&#8722;72</div></a>
+          <a class="txn" href="soon.html?f=Transaction%20Detail&i=%F0%9F%93%8B" style="text-decoration:none;color:inherit"><div class="av" style="background:var(--a-gold);color:var(--a-navy)">BP</div><div class="info"><b>Baijathri Prashant</b><span>15 May 2023 at 09:20</span></div><div class="amt pos">+100</div></a>
+          <a class="txn" href="soon.html?f=Transaction%20Detail&i=%F0%9F%93%8B" style="text-decoration:none;color:inherit"><div class="av">MM</div><div class="info"><b>Mintu Manna</b><span>10 May 2023 at 17:55</span></div><div class="amt pos">+2000</div></a>
+          <a class="txn" href="soon.html?f=Transaction%20Detail&i=%F0%9F%93%8B" style="text-decoration:none;color:inherit"><div class="av" style="background:var(--a-gold);color:var(--a-navy)">MS</div><div class="info"><b>Mihir Singh</b><span>05 May 2023 at 09:06</span></div><div class="amt neg">&#8722;500</div></a>
+        </div>
+
+        <div class="slabel">Recharge &amp; Bill <a href="soon.html?f=Recharge%20%26%20Bill&i=%F0%9F%93%A1" style="text-decoration:none">View all</a></div>
+        <div class="qgrid">
+          <a class="qitem" href="soon.html?f=Prepaid&i=%F0%9F%93%B1"><div class="qicon">&#128241;</div>Prepaid</a>
+          <a class="qitem" href="soon.html?f=Postpaid&i=%F0%9F%93%9E"><div class="qicon">&#128222;</div>Postpaid</a>
+          <a class="qitem" href="soon.html?f=Wifi&i=%F0%9F%93%B6"><div class="qicon">&#128246;</div>Wifi</a>
+          <a class="qitem" href="soon.html?f=Landline&i=%E2%98%8E%EF%B8%8F"><div class="qicon">&#9742;&#65039;</div>Landline</a>
+        </div>
+
+        <div class="slabel">Travel &amp; Booking <a href="soon.html?f=Travel%20%26%20Booking&i=%E2%9C%88%EF%B8%8F" style="text-decoration:none">View all</a></div>
+        <div class="qgrid">
+          <a class="qitem" href="soon.html?f=Hotel%20Booking&i=%F0%9F%8F%A8"><div class="qicon">&#127976;</div>Hotel</a>
+          <a class="qitem" href="soon.html?f=Flight%20Booking&i=%E2%9C%88%EF%B8%8F"><div class="qicon">&#9992;&#65039;</div>Flight</a>
+          <a class="qitem" href="soon.html?f=Train%20Booking&i=%F0%9F%9A%86"><div class="qicon">&#128646;</div>Train</a>
+          <a class="qitem" href="soon.html?f=Bus%20Booking&i=%F0%9F%9A%8C"><div class="qicon">&#128652;</div>Bus</a>
+        </div>
+
+        <div class="slabel">Additional Services <a href="soon.html?f=Additional%20Services&i=%E2%9E%95" style="text-decoration:none">View all</a></div>
+        <div class="qgrid">
+          <a class="qitem" href="soon.html?f=Insurance&i=%F0%9F%9B%A1%EF%B8%8F"><div class="qicon">&#128737;&#65039;</div>Insurance</a>
+          <a class="qitem" href="soon.html?f=Donation&i=%F0%9F%8E%97%EF%B8%8F"><div class="qicon">&#127991;&#65039;</div>Donation</a>
+          <a class="qitem" href="soon.html?f=Education%20Fee&i=%F0%9F%8E%93"><div class="qicon">&#127891;</div>Education<br>Fee</a>
+          <a class="qitem" href="soon.html?f=Toll&i=%F0%9F%9B%A3%EF%B8%8F"><div class="qicon">&#128739;</div>Toll</a>
+        </div>
+      </div>
+      <div class="tabbar">
+        <a class="tab on" href="home.html" style="text-decoration:none">&#8962;<span>Banking</span></a>
+        <a class="tab" href="soon.html?f=Cards&i=%F0%9F%92%B3" style="text-decoration:none">&#128179;<span>Cards</span></a>
+        <a class="tab" href="soon.html?f=Scan%20%26%20Pay&i=%E2%97%BB%EF%B8%8F" style="text-decoration:none;position:relative;top:-14px"><span style="width:44px;height:44px;border-radius:50%;background:var(--a-navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px">&#9635;</span></a>
+        <a class="tab" href="soon.html?f=Services&i=%E2%9A%99%EF%B8%8F" style="text-decoration:none">&#8942;<span>Services</span></a>
+        <a class="tab" href="soon.html?f=Settings&i=%E2%9A%99%EF%B8%8F" style="text-decoration:none">&#9881;&#65039;<span>Setting</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
